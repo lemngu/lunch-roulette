@@ -52,7 +52,7 @@ else{
    PICTURE: 화면 폭을 꽉 채우는 번호 원판과 위에서 찍어주는 포인터
    COLOUR/TYPE: 아이보리 바탕, 토마토 레드, 머스터드, 깊은 갈색 잉크 / Jua 제목 + Noto Sans KR
    LAYOUT: 모바일 한 열 — 제목·탭 → 결과 → 이름이 적힌 원판, 하단 가운데 고정 돌리기 버튼 */
-:root{color-scheme:light;--bg:#fffbea;--panel:#ffffff;--ink:#2a1a12;--sub:#7a5a3c;--red:#e2412a;--mustard:#ffc93c;--line:#2a1a12;--shadow:#2a1a12;--safe-b:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#fffbea;--panel:#ffffff;--ink:#2a1a12;--sub:#7a5a3c;--red:#e2412a;--mustard:#ffc93c;--line:#2a1a12;--soft:#e3d6b8;--field:#fffdf6;--r-sm:10px;--r-md:14px;--h-ctl:44px;--shadow:#2a1a12;--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{margin:0 auto;max-width:480px;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh;padding-top:env(safe-area-inset-top,0px);display:flex;flex-direction:column}
@@ -139,6 +139,9 @@ input{flex:1;font:16px "Noto Sans KR",sans-serif;min-height:52px;padding:0 14px;
 .card label,.card .lab{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
 .card .lab small{font-weight:400;color:var(--sub);margin-left:4px}
 .card input{width:100%}
+/* 폼 필드 공통: 높이 --h-ctl, 모서리 --r-md, 보조 테두리 → 포커스 시 잉크 */
+.card > div > input,.tagadd input{min-height:var(--h-ctl);border:1.5px solid var(--soft);background:var(--field);border-radius:var(--r-md);transition:border-color .12s}
+.card > div > input:focus,.tagadd input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 1px var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid #d9c9a6;background:#fffbea;overflow:hidden}
 .chip button{min-height:38px;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-weight:500;font-size:14px;padding:0 4px 0 12px}
@@ -147,19 +150,37 @@ input{flex:1;font:16px "Noto Sans KR",sans-serif;min-height:52px;padding:0 14px;
 .chip.on{background:var(--ink);color:#fffbea;border-color:var(--ink)}
 .chip.on button.x{color:#d8c9aa}
 .tagadd{display:flex;gap:6px;margin-top:8px}
-.tagadd input{min-height:44px;font-size:16px;border-width:1.5px}
-.tagadd button{min-height:44px;box-shadow:none;padding:0 14px;font-size:15px;flex:none;border-width:1.5px}
-.swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.hexrow{display:flex;align-items:center;gap:8px;margin-top:10px}
-.hexrow input[type=color]{flex:none;width:46px;height:46px;padding:0;border:2px solid #d9c9a6;border-radius:12px;background:none;cursor:pointer}
-.hexrow input[type=color].on{border-color:var(--ink);outline:3px solid var(--ink);outline-offset:2px}
-.hexrow #colorHex{flex:none;width:120px;min-height:46px;font:16px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;border-width:1.5px}
-.hexrow #colorHex.bad{border-color:var(--red)}
-.hexnote{font-size:13px;color:var(--sub)}
-.sw{min-height:0;aspect-ratio:1;padding:0;border-radius:50%;border:2px solid #d9c9a6;box-shadow:none;position:relative}
-.sw[aria-pressed=true]{border-color:var(--ink);outline:3px solid var(--ink);outline-offset:2px}
-.sw.auto{background:conic-gradient(#ffe08a 0 25%,#ff8a6b 0 50%,#9fd8a8 0 75%,#8fc9ea 0);font-size:11px}
+.tagadd input{min-height:var(--h-ctl);font-size:16px;border:1.5px solid var(--soft);background:var(--field);border-radius:var(--r-md)}
+.tagadd input:focus{border-color:var(--ink)}
+.tagadd button{min-height:var(--h-ctl)!important;border-radius:var(--r-md)!important;border-color:var(--soft)!important;background:var(--field)!important;min-height:44px;box-shadow:none;padding:0 14px;font-size:15px;flex:none;border-width:1.5px}
+/* 색깔 필드 — 토큰: 컨트롤 높이 --h-ctl, 모서리 --r-md, 보조 테두리 --soft, 선택 = 잉크색 2px 링 */
+.colorfield{display:grid;gap:10px}
+.cf-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cf-head .lab{margin:0}
+.cf-now{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 6px;border-radius:999px;background:var(--field);border:1.5px solid var(--soft);font:600 12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:nowrap}
+.cf-now i{width:16px;height:16px;border-radius:50%;background:var(--c,#fff);box-shadow:inset 0 0 0 1px rgba(42,26,18,.2)}
+.cf-now.auto i{background:conic-gradient(#ffe08a 0 25%,#ff8a6b 0 50%,#9fd8a8 0 75%,#8fc9ea 0)}
+.cf-now.auto b{font-family:"Noto Sans KR",sans-serif;font-weight:500}
+.swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:2px}
+.sw{position:relative;min-height:0;width:100%;max-width:40px;justify-self:center;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(42,26,18,.14);transition:box-shadow .12s}
 .sw:active{transform:none}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.sw[aria-pressed=true]::after{content:"";position:absolute;left:50%;top:46%;width:30%;height:16%;border:solid var(--k,#2a1a12);border-width:0 0 2.5px 2.5px;transform:translate(-50%,-50%) rotate(-45deg)}
+.sw.auto{background:var(--field);box-shadow:inset 0 0 0 1.5px var(--soft);font:600 11px "Noto Sans KR",sans-serif;color:var(--sub)}
+.sw.auto[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink);color:var(--ink)}
+.sw.auto[aria-pressed=true]::after{display:none}
+.hexfield{display:flex;align-items:center;gap:8px;height:var(--h-ctl);padding:0 12px 0 6px;border-radius:var(--r-md);border:1.5px solid var(--soft);background:var(--field);transition:border-color .12s,box-shadow .12s}
+.hexfield:focus-within{border-color:var(--ink)}
+.hexfield.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.hexfield.bad{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.hf-sw{flex:none;position:relative;width:32px;height:32px;border-radius:var(--r-sm);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(42,26,18,.2);background:conic-gradient(#ffe08a 0 25%,#ff8a6b 0 50%,#9fd8a8 0 75%,#8fc9ea 0)}
+.hf-sw.set{background:var(--c)}
+.hf-sw input{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);opacity:0;cursor:pointer;min-height:0;border:0;padding:0}
+.hf-hash{flex:none;font:600 16px ui-monospace,Menlo,Consolas,monospace;color:var(--sub)}
+.hexfield #colorHex{flex:1;min-width:0;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none;font:600 16px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;outline:none}
+.hexfield #colorHex::placeholder{font:400 14px "Noto Sans KR",sans-serif;letter-spacing:0;text-transform:none;color:#a8916f}
+.hf-err{margin:-4px 0 0;font-size:13px;color:var(--red)}
+.hf-err[hidden]{display:none}
 .formbtns{display:grid;grid-template-columns:1fr;gap:8px}
 .formbtns.editing{grid-template-columns:1fr 2fr}
 .formbtns .go{background:var(--red);color:#fff;font:20px Jua,sans-serif;min-height:52px}
@@ -238,14 +259,18 @@ input{flex:1;font:16px "Noto Sans KR",sans-serif;min-height:52px;padding:0 14px;
           <button type="button" id="tagAdd">+ 태그</button>
         </div>
       </div>
-      <div>
-        <span class="lab">색깔<small>룰렛 칸 색이에요</small></span>
-        <div class="swatches" id="swatches"></div>
-        <div class="hexrow">
-          <input type="color" id="colorPick" value="#e2412a" aria-label="색 직접 고르기">
-          <input id="colorHex" maxlength="7" placeholder="#000000" spellcheck="false" autocomplete="off" aria-label="컬러 코드 입력" inputmode="text">
-          <span class="hexnote" id="hexNote">컬러 코드로 직접 입력</span>
+      <div class="colorfield">
+        <div class="cf-head">
+          <span class="lab">색깔<small>룰렛 칸 색</small></span>
+          <span class="cf-now" id="cfNow"><i></i><b>자동</b></span>
         </div>
+        <div class="swatches" id="swatches"></div>
+        <div class="hexfield" id="hexField">
+          <span class="hf-sw" title="색 직접 고르기"><input type="color" id="colorPick" value="#e2412a" aria-label="색 직접 고르기"></span>
+          <span class="hf-hash" aria-hidden="true">#</span>
+          <input id="colorHex" maxlength="7" placeholder="컬러 코드 (예: 7B2FF7)" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="컬러 코드 입력" aria-describedby="hexNote">
+        </div>
+        <p class="hf-err" id="hexNote" hidden>0~9, A~F로 된 6자리 코드를 입력해 주세요</p>
       </div>
       <div class="formbtns" id="formBtns">
         <button type="button" class="cancel" id="cancelEdit" hidden>취소</button>
@@ -469,21 +494,26 @@ const renderChips=()=>{
   $('tagChips').innerHTML=allTags().map(t=>`<span class="chip${selTags.has(t)?' on':''}"><button type="button" data-t="${esc(t)}" aria-pressed="${selTags.has(t)}">#${esc(t)}</button><button type="button" class="x" data-x="${esc(t)}" aria-label="태그 ${esc(t)} 삭제">×</button></span>`).join('');
 };
 const renderSwatches=()=>{
-  $('swatches').innerHTML=`<button type="button" class="sw auto" data-c="" aria-pressed="${!selColor}" aria-label="자동 색" title="자동"></button>`+
-    COLORS.map(c=>`<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-pressed="${selColor===c}" aria-label="색 ${c}"></button>`).join('');
+  $('swatches').innerHTML=`<button type="button" class="sw auto" data-c="" aria-pressed="${!selColor}" aria-label="자동 색">자동</button>`+
+    COLORS.map(c=>`<button type="button" class="sw" data-c="${c}" style="--c:${c};--k:${inkOn(c)}" aria-pressed="${selColor===c}" aria-label="색 ${c.toUpperCase()}"></button>`).join('');
   const custom=!!selColor&&!COLORS.includes(selColor);
-  $('colorPick').classList.toggle('on',custom);
-  if(selColor){$('colorPick').value=selColor;if(document.activeElement!==$('colorHex'))$('colorHex').value=selColor.toUpperCase()}
-  else if(document.activeElement!==$('colorHex'))$('colorHex').value='';
-  $('colorHex').classList.remove('bad');
-  $('hexNote').textContent=custom?'직접 고른 색':'컬러 코드로 직접 입력';
+  // 현재 선택 표시
+  const now=$('cfNow');now.classList.toggle('auto',!selColor);now.style.setProperty('--c',selColor||'#fff');
+  now.querySelector('b').textContent=selColor?selColor.toUpperCase():'자동';
+  // 직접 입력 칸
+  const sw=document.querySelector('.hf-sw');sw.classList.toggle('set',custom);sw.style.setProperty('--c',selColor||'#fff');
+  if(selColor)$('colorPick').value=selColor;
+  $('hexField').classList.toggle('on',custom);$('hexField').classList.remove('bad');$('hexNote').hidden=true;
+  if(document.activeElement!==$('colorHex'))$('colorHex').value=custom?selColor.slice(1).toUpperCase():'';
 };
-$('colorPick').addEventListener('input',e=>{selColor=e.target.value.toLowerCase();$('colorHex').value=selColor.toUpperCase();renderSwatches()});
+$('colorPick').addEventListener('input',e=>{selColor=e.target.value.toLowerCase();renderSwatches();$('colorHex').value=selColor.slice(1).toUpperCase()});
 $('colorHex').addEventListener('input',e=>{
-  let v=e.target.value.trim();if(v&&v[0]!=='#')v='#'+v;
-  if(HEX.test(v)){selColor=v.toLowerCase();renderSwatches();$('colorHex').value=v.toUpperCase()}
-  else{e.target.classList.toggle('bad',v.length>=7);$('hexNote').textContent=v.length>=7?'#RRGGBB 형식으로 입력해 주세요':'컬러 코드로 직접 입력'}
+  const v=e.target.value.trim().replace(/^#/,'');
+  if(e.target.value!==v)e.target.value=v;
+  if(/^[0-9a-fA-F]{6}$/.test(v)){selColor='#'+v.toLowerCase();renderSwatches();e.target.value=v.toUpperCase()}
+  else{const bad=v.length>=6||/[^0-9a-fA-F]/.test(v);$('hexField').classList.toggle('bad',bad);$('hexNote').hidden=!bad}
 });
+$('colorHex').addEventListener('blur',()=>{if(!$('hexField').classList.contains('bad')&&$('colorHex').value.length<6)renderSwatches()});
 $('colorHex').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.preventDefault()});
 $('tagChips').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
